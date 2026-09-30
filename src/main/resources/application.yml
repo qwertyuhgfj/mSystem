@@ -1,0 +1,60 @@
+#server:
+#  port: 8080
+#spring:
+#  datasource:
+#    driver-class-name: com.mysql.cj.jdbc.Driver
+#    url: jdbc:mysql://localhost:3306/deerPort?serverTimezone=GMT%2B8&useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true
+#    username: root
+#    password: Wyb@051536
+#  mail:
+#    host: smtp.qq.com
+#    port: 587
+#    username: 2411883933@qq.com
+#    password: ijlftosysxlzdjdh
+#    default-encoding: UTF-8
+#    properties:
+#        mail:
+#          smtp:
+#            auth: true # 开启 SMTP 认证
+#            starttls:
+#              enable: true
+#              required: true
+#  cache:
+#    type: caffeine
+#    caffeine:
+#      spec: expireAfterWrite=5m,maximumSize=10000
+#jwt:
+#  secret: "DeerPort_@_2026_Secure_Random_String_0123456789"
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/deerPort?serverTimezone=GMT%2B8&useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    default-encoding: UTF-8
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+  cache:
+    type: caffeine
+    caffeine:
+      spec: expireAfterWrite=5m,maximumSize=10000
+
+jwt:
+  secret: ${JWT_SECRET:}
+
+
