@@ -18,7 +18,7 @@ import java.util.List;
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
 
     @Autowired
-    private jwtUtils jwtUtils; // 你之前写的工具类
+    private jwtUtils jwtUtils;
 
 
     @Override
